@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Big+Shoulders:opsz,wght@10..72,100..900&family=Jersey+10+Charted&family=Micro+5+Charted&family=Special+Gothic+Expanded+One&display=swap"
+        rel="stylesheet">
+    <title>Document</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+        }
+
+        main {
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .sturcture {
+            width: 500px;
+            height: 500px;
+            background-color: lightgrey;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-family: "Big Shoulders", sans-serif;
+            font-optical-sizing: auto;
+            font-style: normal;
+        }
+
+        .click {
+            width:150px;
+            height:50px;
+            background-color: grey;
+            border: none;
+            border-radius: 10px;
+            font-size: 20px;
+            font-family: "Big Shoulders", sans-serif;
+        }
+        .wrapper {
+            margin-top: 30px;
+            font-size: 25px;
+            font-family: "Big Shoulders", sans-serif;
+
+        }
+        .number {
+            margin-top: 20px;
+            font-size: 30px;
+            font-family: "Big Shoulders", sans-serif;
+        }
+    </style>
+</head>
+<body>
+    <main>
+
+        <div class="sturcture">
+            <h1>number generator game</h1>
+            <p>guess a number between 1-100 if the number is 1 you win!
+                you have 5 attempts
+            </p>
+
+            <p class="wrapper"></p>
+            <button class="click">guess number</button>
+
+
+            <h2 class="number"> </h2>
+        </div>
+    </main>
+</body>
+<script>
+    let button = document.querySelector(".click");
+    let wrapper = document.querySelector(".wrapper");
+    let number = document.querySelector(".number");
+
+    let count = 0;
+    button.addEventListener("click", function () {
+        let randomNumber = Math.floor(Math.random() * 10) + 1;
+        number.textContent = randomNumber;
+
+        if (randomNumber === 8) {
+            wrapper.textContent = "you win! The number is 8";
+            number.disabled = true;
+        }
+
+        else {
+            count++;
+            wrapper.textContent = `try again! You have tried ${count} times`;
+
+            if (count === 5) {
+                wrapper.textContent = "Game over! You have used all your attempts.";
+                button.disabled = true;
+            }
+        }
+    })
+</script>
+
+</html>
